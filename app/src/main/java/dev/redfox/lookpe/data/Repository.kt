@@ -9,6 +9,11 @@ import dev.redfox.lookpe.widget.TodayWidget
 import java.time.LocalDate
 import java.time.ZoneId
 
+/** The `raw` text of a payment added by hand, so it can be told apart from a PhonePe notification. */
+const val MANUAL_RAW = "Added by hand"
+
+val Payment.isManual get() = raw == MANUAL_RAW
+
 /** Single entry point for storage. Kept as a plain singleton; the app is too small for DI. */
 class Repository private constructor(context: Context) {
 
@@ -31,6 +36,21 @@ class Repository private constructor(context: Context) {
         )
         return dao.insert(row) != -1L
     }
+
+    /**
+     * Adds a payment typed in by hand, for one LookPe never saw (the phone had stopped it). It has no
+     * txn id, and its raw text says so, which the launch repair leaves alone because it parses to nothing.
+     */
+    suspend fun addManual(amountPaise: Long, payer: String?, receivedAt: Long): Boolean = dao.insert(
+        Payment(
+            dedupeKey = "manual|${java.util.UUID.randomUUID()}",
+            amountPaise = amountPaise,
+            payer = payer,
+            txnId = null,
+            receivedAt = receivedAt,
+            raw = MANUAL_RAW,
+        )
+    ) != -1L
 
     /** Every row including deleted ones: for backups. */
     suspend fun allPayments() = dao.all()

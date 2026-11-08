@@ -36,14 +36,14 @@ object ListenerHealth {
     }
 
     /** Tries to recover first; alerts only if the listener still isn't running. */
-    suspend fun check(context: Context) {
+    suspend fun check(context: Context, settleMs: Long = 20_000) {
         if (!PhonePeListenerService.isEnabled(context)) {
             Notifications.showListenerProblem(context, accessOff = true)
             return
         }
         if (!connected) {
             PhonePeListenerService.rebind(context)
-            delay(20_000)
+            delay(settleMs)
         }
         if (connected) Notifications.clearListenerProblem(context)
         else Notifications.showListenerProblem(context, accessOff = false)

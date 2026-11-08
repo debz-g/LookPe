@@ -91,6 +91,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".service.ListenerWatchdogReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".notify.DailySummaryReceiver"
             android:exported="false" />
 
@@ -99,6 +103,8 @@
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <!-- An update wipes alarms and stops the listener: this brings both back. -->
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
     </application>

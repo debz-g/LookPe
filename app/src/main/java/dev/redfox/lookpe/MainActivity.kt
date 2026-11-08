@@ -26,6 +26,7 @@ import dev.redfox.lookpe.data.refreshWidgets
 import dev.redfox.lookpe.notify.DailySummary
 import dev.redfox.lookpe.notify.Notifications
 import dev.redfox.lookpe.service.ListenerHealth
+import dev.redfox.lookpe.service.ListenerWatchdog
 import kotlinx.coroutines.Dispatchers
 import dev.redfox.lookpe.reveal.RevealState
 import dev.redfox.lookpe.reveal.askForBiometric
@@ -59,6 +60,7 @@ class MainActivity : FragmentActivity() {
         Backups.ensureScheduled(this)
         Notifications.createChannels(this)
         ListenerHealth.schedule(this)
+        ListenerWatchdog.schedule(this)
         DailySummary.schedule(this)
         // A newer parser may read saved notifications better: recover skipped ones, correct amounts.
         lifecycleScope.launch(Dispatchers.IO) {

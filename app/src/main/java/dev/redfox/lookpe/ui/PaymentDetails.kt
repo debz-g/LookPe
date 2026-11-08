@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.size
 import dev.redfox.lookpe.Money
 import dev.redfox.lookpe.R
 import dev.redfox.lookpe.data.Payment
+import dev.redfox.lookpe.data.isManual
 import dev.redfox.lookpe.formatTime
 import dev.redfox.obsidian.components.CopyPill
 import dev.redfox.obsidian.components.ObCard
@@ -282,7 +283,9 @@ fun PaymentDetailsBody(p: Payment, visible: Boolean, modifier: Modifier = Modifi
             style = type.numericLarge,
             color = if (visible) colors.textPrimary else colors.textSecondary,
         )
-        if (visible && p.edited) {
+        if (visible && p.isManual) {
+            Text("Added by hand", style = type.body, color = colors.warning)
+        } else if (visible && p.edited) {
             Text(
                 "Edited" + (p.originalAmountPaise?.let { " · was ${Money.format(it)}" } ?: ""),
                 style = type.body,
@@ -314,7 +317,9 @@ fun PaymentDetailsBody(p: Payment, visible: Boolean, modifier: Modifier = Modifi
             )
             Text(
                 // The original notification, so a doubtful entry can be checked against it.
-                if (visible) p.raw.replace('\n', ' ') else "Original notification hidden",
+                if (!visible) "Original notification hidden"
+                else if (p.isManual) "Typed in by hand: there is no PhonePe notification for this one."
+                else p.raw.replace('\n', ' '),
                 style = type.body,
                 color = colors.textTertiary,
                 modifier = Modifier.padding(start = ObSpacing.S),

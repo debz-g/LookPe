@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import dev.redfox.lookpe.notify.DailySummary
+import dev.redfox.lookpe.service.ListenerWatchdog
 import dev.redfox.lookpe.service.PhonePeListenerService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -13,7 +14,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
 
-/** Clears the widget to the new day just after midnight; also re-armed on boot. */
+/** Clears the widget to the new day just after midnight; also re-armed on boot and after an app update. */
 object MidnightRefresh {
     fun schedule(context: Context) {
         val at = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault())
@@ -32,6 +33,7 @@ class MidnightReceiver : BroadcastReceiver() {
         val app = context.applicationContext
         MidnightRefresh.schedule(app)
         DailySummary.schedule(app) // alarms don't survive a reboot
+        ListenerWatchdog.schedule(app) // also wiped by a reboot or an update
         PhonePeListenerService.rebind(app)
         val pending = goAsync()
         CoroutineScope(Dispatchers.Default).launch {

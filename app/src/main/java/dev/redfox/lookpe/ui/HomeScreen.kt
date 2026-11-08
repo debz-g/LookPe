@@ -88,6 +88,7 @@ fun HomeScreen(
     val payments by remember(day) { repo.observeDay(day) }.collectAsState(emptyList())
     val previousDay by remember(day) { repo.observeDay(day.minusDays(1)) }.collectAsState(emptyList())
     var opened by remember { mutableStateOf<Payment?>(null) }
+    var adding by remember { mutableStateOf(false) }
     val revealed by RevealState.revealed.collectAsState()
     val lockEnabled by RevealState.lockEnabled.collectAsState()
     val visible = !lockEnabled || revealed
@@ -149,6 +150,18 @@ fun HomeScreen(
                 item { SectionLabel("Payments", Modifier.padding(top = ObSpacing.S).revealOnEnter(3)) }
                 item { PaymentsCard(payments, visible, onOpen = { opened = it }, modifier = Modifier.revealOnEnter(4)) }
             }
+            // For a payment LookPe never saw, e.g. while HyperOS had stopped it. Hidden along with the amounts.
+            if (visible) {
+                item {
+                    PillButton(
+                        text = "Add a missing payment",
+                        onClick = { adding = true },
+                        contentColor = ObsidianTheme.colors.accentLight,
+                        containerColor = ObsidianTheme.colors.accentContainer,
+                        modifier = Modifier.revealOnEnter(5),
+                    )
+                }
+            }
         }
         // Fixed frosted bar: the name on the left, actions on the right, content scrolling under it.
         LargeHeader(
@@ -161,6 +174,7 @@ fun HomeScreen(
         )
     }
     opened?.let { PaymentDetailsSheet(it, visible, onDismiss = { opened = null }) }
+    if (adding) AddPaymentSheet(day = day, sameDay = payments, onDismiss = { adding = false })
 }
 
 /** Points to Settings while notification access or battery isn't set up; payments are missed until then. */

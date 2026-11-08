@@ -23,6 +23,7 @@ class PhonePeListenerService : NotificationListenerService() {
 
     override fun onListenerConnected() {
         ListenerHealth.markConnected(applicationContext, true)
+        ListenerWatchdog.schedule(applicationContext)
         // Pick up anything still in the shade, e.g. payments that arrived while HyperOS had us stopped.
         val active = runCatching { activeNotifications }.getOrNull().orEmpty()
         scope.launch {

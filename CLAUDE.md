@@ -46,8 +46,8 @@ The `releaseApk` task runs `assembleRelease` and copies the result to `LookPe.ap
 `assembleDebug` and IDE builds still work, but **always pass both when handing out** — otherwise the APK
 gets the stale fallback version.
 
-- `versionCode` must go **up** relative to what the phone already has. The last handed-out build is `5`,
-  so the next one is `6` or higher; `-PversionCode=2` would be rejected by the phone.
+- `versionCode` must go **up** relative to what the phone already has. The last handed-out build is `8` (1.2.4),
+  so the next one is `9` or higher; `-PversionCode=2` would be rejected by the phone.
 - Then `adb install -r LookPe.apk` over the old build once, to exercise the Room migration + launch repair.
 
 ### Public GitHub releases (separate keys)

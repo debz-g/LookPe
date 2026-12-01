@@ -4,6 +4,7 @@
 ![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
 ![No internet permission](https://img.shields.io/badge/network-none-success)
+[![Release](https://img.shields.io/github/v/release/debz-g/LookPe)](https://github.com/debz-g/LookPe/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 **Today's PhonePe Business collection at a glance, on your home screen.**
@@ -84,9 +85,10 @@ the saved text of every payment on its next launch and corrects any amounts that
 
 ## Install and set up
 
-LookPe isn't on the Play Store. Build it (see below) or install a release APK.
+LookPe isn't on the Play Store. Download the APK from [Releases](https://github.com/debz-g/LookPe/releases/latest),
+or build it yourself (see below).
 
-1. Install the APK. `adb install LookPe.apk` is the simplest route.
+1. Install the APK. `adb install LookPe-<version>.apk` is the simplest route.
 2. Open LookPe, tap ⚙️ and follow **Finish setup**:
    - **Notification access:** turn LookPe on. Android 13+ greys this switch out for apps installed from a file. If so, go to **App info → ⋮ → Allow restricted settings** and try again.
    - **Battery:** set to *No restrictions*, otherwise the system may stop LookPe in the background.
@@ -105,6 +107,9 @@ changed or foreign file is rejected.
 - **Automatic** backups (every 5, 12 or 24 hours; 12 by default) go to `Download/LookPe`, which Android keeps when an app is uninstalled. They're skipped when nothing changed or there are no payments, so a fresh reinstall never writes an empty backup over the real one. The newest 5 are kept.
 - **Export** saves a backup anywhere (Drive, a chat to yourself…).
 - **Import** merges: payments already in the app are skipped, so importing the same file twice is harmless.
+
+The APKs on the Releases page have their own backup key and signing key. They can't open backups
+made by a build from source, and the two can't be installed over each other.
 
 **After an accidental uninstall:** reinstall the same APK, do the setup, then **Settings → Backup →
 Import** → `Download/LookPe` → the newest file.

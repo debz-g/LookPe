@@ -50,6 +50,15 @@ gets the stale fallback version.
   so the next one is `6` or higher; `-PversionCode=2` would be rejected by the phone.
 - Then `adb install -r LookPe.apk` over the old build once, to exercise the Room migration + launch repair.
 
+### Public GitHub releases (separate keys)
+
+The APKs on GitHub Releases are **not** the family build. They're built from a clean clone with their own
+`backup.key` and their own debug signing keystore, both kept outside the repo in
+`~/debz/lookpe-public-release/` (`backup.key`, `android-home/debug.keystore`). Reuse them for every public
+release so public users can update and restore their backups; never copy the family `backup.key` there.
+Build: clone to a temp dir, copy `local.properties` and the public `backup.key` in, then
+`ANDROID_USER_HOME=~/debz/lookpe-public-release/android-home ./gradlew --no-daemon :app:releaseApk -PversionCode=… -PversionName=…`.
+
 ## Architecture
 
 ```

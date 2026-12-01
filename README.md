@@ -1,5 +1,11 @@
 # LookPe
 
+[![CI](https://github.com/debz-g/LookPe/actions/workflows/ci.yml/badge.svg)](https://github.com/debz-g/LookPe/actions/workflows/ci.yml)
+![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white)
+![No internet permission](https://img.shields.io/badge/network-none-success)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+
 **Today's PhonePe Business collection at a glance, on your home screen.**
 
 LookPe is a small Android app and home-screen widget for shopkeepers who take UPI payments through
@@ -9,6 +15,14 @@ with the total on top, with no digging through the PhonePe app and no paid SMS a
 
 It was built for a family shop, where the day's total sat several screens deep inside the PhonePe
 Business app. Everything stays on the phone: **LookPe has no internet permission.**
+
+<p align="center">
+  <img src="docs/screenshots/widget.png" width="200" alt="The home-screen widget with today's total and the latest payments">
+  <img src="docs/screenshots/home.png" width="200" alt="Home: today's total and every payment">
+  <img src="docs/screenshots/history.png" width="200" alt="History: month calendar with each day's total">
+  <img src="docs/screenshots/payment.png" width="200" alt="Payment details with payer, time and txn ID">
+</p>
+<p align="center"><sub>Screenshots use made-up payers posted from the shell on an emulator, not real payments.</sub></p>
 
 ## Features
 
